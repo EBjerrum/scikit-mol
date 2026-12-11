@@ -9,6 +9,7 @@ See LICENSE.MIT in this directory for the original MIT license.
 
 from typing import Any, Optional
 
+from sklearn.utils.validation import validate_data
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 from scipy import optimize
@@ -76,7 +77,7 @@ class ConvexHullApplicabilityDomain(BaseApplicabilityDomain):
         self : ConvexHullApplicabilityDomain
             Returns the instance itself.
         """
-        X = self._validate_data(X)
+        X = validate_data(self, X)
         self.n_features_in_ = X.shape[1]
 
         # Add ones column and transpose for convex hull calculations
