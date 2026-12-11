@@ -34,7 +34,7 @@ dependencies = [
     "packaging",
     "pandas",
     "rdkit",
-    "scikit-learn<1.7",  # sklearn 1.7 removed BaseEstimator "_validate_data"
+    "scikit-learn>=1.7",  # sklearn 1.7 removed BaseEstimator "_validate_data"
 ]
 
 
