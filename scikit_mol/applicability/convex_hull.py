@@ -9,10 +9,10 @@ See LICENSE.MIT in this directory for the original MIT license.
 
 from typing import Any, Optional
 
-from sklearn.utils.validation import validate_data
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 from scipy import optimize
+from sklearn.utils.validation import validate_data
 
 from .base import BaseApplicabilityDomain
 
