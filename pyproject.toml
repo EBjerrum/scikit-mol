@@ -26,15 +26,18 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
     "Topic :: Utilities",
 ]
 dependencies = [
+    "joblib>=1.5.3; python_version >= '3.14'",
     "numpy",
     "packaging",
     "pandas",
     "rdkit",
-    "scikit-learn>=1.7",  # sklearn 1.7 removed BaseEstimator "_validate_data"
+    "scikit-learn>=1.6",
 ]
 
 
