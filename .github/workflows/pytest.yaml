@@ -27,6 +27,8 @@ jobs:
         include:
           # test python version compatibility on linux only
           - os: ubuntu-latest
+            python-version: 3.14
+          - os: ubuntu-latest
             python-version: 3.13
           - os: ubuntu-latest
             python-version: 3.12
@@ -78,4 +80,3 @@ jobs:
           path: dist/
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-        

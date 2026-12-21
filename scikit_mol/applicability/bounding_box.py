@@ -11,6 +11,7 @@ from typing import Any, Optional, Tuple, Union
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
+from sklearn.utils.validation import validate_data
 
 from .base import BaseApplicabilityDomain
 
@@ -107,7 +108,7 @@ class BoundingBoxApplicabilityDomain(BaseApplicabilityDomain):
         self : BoundingBoxApplicabilityDomain
             Returns the instance itself.
         """
-        X = self._validate_data(X)
+        X = validate_data(self, X)
         self.n_features_in_ = X.shape[1]
 
         # Calculate bounds
