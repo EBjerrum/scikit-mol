@@ -7,7 +7,7 @@ on:
         type: string
         description: "Python version to use"
         required: true
-        default: "3.9"
+        default: "3.12"
       is-draft:
         type: boolean
         description: "Is this a draft release?"
@@ -29,17 +29,17 @@ jobs:
       id-token: write # IMPORTANT: mandatory for sigstore
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Set up Python🐍
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ inputs.python-version }}
       - name: Build a binary wheel and a source tarball
         run: uv build
       - name: Store the distribution packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.dist-artifact-name }}
           path: dist/
@@ -58,12 +58,12 @@ jobs:
 
     steps:
       - name: Download all the dists
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.dist-artifact-name }}
           path: dist/
       - name: Sign the dists with Sigstore🔏
-        uses: sigstore/gh-action-sigstore-python@v3.0.0
+        uses: sigstore/gh-action-sigstore-python@v3.5.0
         with:
           inputs: >-
             ./dist/*.tar.gz

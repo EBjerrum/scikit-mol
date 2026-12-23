@@ -4,16 +4,16 @@ jobs:
   ruff-checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check code formatting
-        uses: astral-sh/ruff-action@v3
+        uses: astral-sh/ruff-action@v4.1.0
         with:
           version: 0.8.6
           args: "format --check"
           src: "./scikit_mol"
 
       - name: Check code style
-        uses: astral-sh/ruff-action@v3
+        uses: astral-sh/ruff-action@v4.1.0
         with:
           version: 0.8.6
           args: "check"

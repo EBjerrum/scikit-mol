@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "scikit-learn classes for molecule transformation"
 readme = "README.md"
 license = "LGPL-3.0"
-requires-python = ">=3.9,<3.15"
+requires-python = ">=3.11,<3.15"
 authors = [
     { name = "Esben Jannik Bjerrum", email = "esben@cheminformania.com" },
 ]
@@ -22,8 +22,6 @@ classifiers = [
     "Operating System :: Unix",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -106,6 +104,7 @@ docs = [
     "mkdocs-material>=9.6.2",
     "mkdocstrings[python]>=0.28.0",
 ]
+
 
 
 [tool.jupytext]
