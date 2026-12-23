@@ -21,7 +21,7 @@ class CheckSmilesSanitization:
             y_errors = []
             X_errors = []
 
-            for smiles, y_value in zip(X_smiles_list, y):
+            for smiles, y_value in zip(X_smiles_list, y, strict=False):
                 mol = Chem.MolFromSmiles(smiles)
                 if mol:
                     if self.return_mol:
